@@ -1,0 +1,5 @@
+=== Problem 4 Summary ===
+Airport with highest average departure delay:
+Code: RHI
+Name: Rhinelander, WI
+Average Departure Delay: 281.25 minutes

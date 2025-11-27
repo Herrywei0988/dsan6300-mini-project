@@ -1,0 +1,5 @@
+=== Problem 7 Summary ===
+Date range: 2018-04-01 → 2018-04-30
+
+Highest 3-day average: 20653.33 flights on 2018-04-14
+Lowest 3-day average: 19044.00 flights on 2018-04-17

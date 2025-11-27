@@ -1,0 +1,2 @@
+=== Problem 6A Summary ===
+Total number of canceled flights in the dataset: 6251

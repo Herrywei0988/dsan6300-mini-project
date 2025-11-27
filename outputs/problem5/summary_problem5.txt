@@ -1,0 +1,44 @@
+=== Problem 5 Summary ===
+This table shows, for each airline, the airport where it has the highest average delay.
+
+Airline with WORST average delay: HA at Los Angeles, CA: Los Angeles International (146.75 minutes)
+Airline with BEST average delay: AS at Kodiak, AK: Kodiak Airport (19.64853556485356 minutes)
+
+Full table:
+   Airline_Name                                       Airport_Name  \
+16           HA         Los Angeles, CA: Los Angeles International   
+11           9E                            New York, NY: LaGuardia   
+5            OH  Scranton/Wilkes-Barre, PA: Wilkes Barre Scrant...   
+3            EV  Baton Rouge, LA: Baton Rouge Metropolitan/Ryan...   
+14           G4               Belleville, IL: Scott AFB/MidAmerica   
+7            UA                   Denver, CO: Denver International   
+13           F9                 Orlando, FL: Orlando International   
+15           NK            Detroit, MI: Detroit Metro Wayne County   
+2            DL         Los Angeles, CA: Los Angeles International   
+1            B6                 Orlando, FL: Orlando International   
+0            AA  Dallas/Fort Worth, TX: Dallas/Fort Worth Inter...   
+6            OO                      Chattanooga, TN: Lovell Field   
+10           YX  Atlanta, GA: Hartsfield-Jackson Atlanta Intern...   
+9            YV  Albuquerque, NM: Albuquerque International Sun...   
+4            MQ                            New York, NY: LaGuardia   
+8            WN              Las Vegas, NV: McCarran International   
+12           AS                         Kodiak, AK: Kodiak Airport   
+
+    Average_Delay  
+16     146.750000  
+11     129.666667  
+5      106.500000  
+3       93.750000  
+14      74.166667  
+7       59.900000  
+13      57.812500  
+15      47.766667  
+2       44.934426  
+1       43.149701  
+0       41.387097  
+6       38.640000  
+10      34.562500  
+9       30.370690  
+4       29.464286  
+8       21.171329  
+12      19.648536  

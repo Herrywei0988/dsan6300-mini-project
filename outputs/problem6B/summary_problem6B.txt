@@ -1,0 +1,11 @@
+=== Problem 6B Summary ===
+Total airports with cancellation data: 302
+Airport with MOST cancellations overall: Minneapolis, MN: Minneapolis-St Paul International (401)
+
+Counts by cancellation reason:
+Most_Frequent_Reason
+Weather                191
+Carrier                 77
+National Air System     33
+Security                 1
+Name: count, dtype: int64

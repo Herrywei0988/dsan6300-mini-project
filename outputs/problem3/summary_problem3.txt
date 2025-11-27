@@ -1,0 +1,13 @@
+=== Problem 3 Summary ===
+Busiest day: Monday (103587 flights)
+Least busy day: Saturday (66443 flights)
+
+Full ranking:
+  Weekday_Name  Number_of_Flights  Weekdays_Ranking
+0       Monday             103587                 1
+1       Sunday              99190                 2
+2       Friday              83116                 3
+3     Thursday              82927                 4
+4    Wednesday              80970                 5
+5      Tuesday              79845                 6
+6     Saturday              66443                 7

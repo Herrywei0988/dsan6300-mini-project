@@ -1,0 +1,15 @@
+=== Summary Statistics ===
+
+count      17.000000
+mean     1094.117647
+std       345.286454
+min       582.000000
+25%       760.000000
+50%      1183.000000
+75%      1310.000000
+max      1659.000000
+Name: max_dep_delay, dtype: float64
+
+
+Airline with MIN delay: WN (582)
+Airline with MAX delay: 9E (1659)

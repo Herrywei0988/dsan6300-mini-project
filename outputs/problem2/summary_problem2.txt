@@ -1,0 +1,3 @@
+=== Problem 2 Summary ===
+No early departures were found in the dataset.
+All airlines have max_early_dep = 0.
