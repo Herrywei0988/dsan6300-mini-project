@@ -1,0 +1,85 @@
+---
+title: "Problem 1 — Maximum Departure Delay by Airline"
+jupyter: python3
+format:
+     html:
+          embed-resources: true
+          toc: true          
+          toc-location: right  
+          toc-title: "Navigation"
+---
+
+## 1. Introduction
+
+This section addresses **Problem 1**, which requires identifying the **maximum departure delay (in minutes)** for each airline and ranking airlines from the smallest to the largest maximum delay.  
+This metric highlights extreme operational disruptions and provides a high-level comparison of delay severity across airlines.
+
+---
+
+## 2. SQL Query
+
+The following SQL command was used to obtain the maximum departure delay per airline:
+
+```sql
+SELECT Reporting_Airline,
+       MAX(DepDelayMinutes) AS max_dep_delay
+FROM al_perf
+WHERE DepDelayMinutes IS NOT NULL  
+  AND DepDelayMinutes > 0           
+GROUP BY Reporting_Airline
+ORDER BY max_dep_delay ASC;
+```
+- dep_delay represents departure delay in minutes.
+
+- Canceled flights with NULL delay values are automatically ignored by MAX().
+
+- Sorting in ascending order allows us to observe which airlines experienced the least and most severe maximum delays.
+
+---
+
+## 3. Exploratory Data Analysis
+
+### 3.1 Distribution of Maximum Delays
+
+The histogram below summarizes the distribution of maximum delays across all airlines:
+
+![](../outputs/problem1/problem1_histogram.png)
+
+Key observations:
+
+- Maximum delays vary widely across airlines.
+
+- Many airlines show extreme maximum delay events above 1000 minutes.
+
+- The distribution is right-skewed, indicating the presence of large outliers that significantly affect the overall variability.
+
+### 3.2 Maximum Delay per Airline
+
+The bar chart below displays the maximum recorded delay for each airline, sorted from smallest to largest:
+
+Insights from the bar plot:
+
+- Airlines such as WN and AS have the smallest maximum delays (under 650 minutes).
+
+- Airlines such as NK, AA, and 9E exhibit extremely high maximum delays (above 1500 minutes).
+
+- The large spread between the lowest and highest maximum delays highlights substantial variability in extreme operational performance.
+
+![](../outputs/problem1/problem1_max_delay_bar.png)
+
+---
+
+## 4. Summary of Findings
+
+- Maximum delays range from around 580 minutes to over 1650 minutes across airlines.
+
+- Some airlines have significantly larger extreme delays than others, suggesting more severe operational disruptions.
+
+- Airlines with smaller maximum delays may have more consistent or resilient operations, while those with extremely high delays may have experienced rare but severe interruptions (weather, mechanical issues, cascading delays, etc.).
+
+---
+## 5. Conclusion
+
+Problem 1 provides a preliminary but meaningful comparison of delay severity across airlines by focusing on extreme values.
+
+While maximum delay alone does not fully describe day-to-day performance, it highlights which airlines experienced the most severe disruptions and sets the foundation for deeper analyses in subsequent problems.

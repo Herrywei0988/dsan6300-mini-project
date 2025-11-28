@@ -1,0 +1,96 @@
+---
+title: "Problem 5 — Highest average departure delay"
+jupyter: python3
+format:
+     html:
+          embed-resources: true
+          toc: true          
+          toc-location: right  
+          toc-title: "Navigation"
+---
+
+## 1. Introduction
+
+Problem 5 requires identifying, for each airline, the airport at which it experiences its **highest average departure delay**.  
+For each airline, we must output:
+
+1. The airline name  
+2. The airport with the highest average departure delay  
+3. The value of that average delay  
+
+This analysis highlights where each airline performs the worst and helps uncover geographically localized operational issues.
+
+---
+
+## 2. SQL Query
+
+The following SQL query was used to compute the worst-performing airport for each airline:
+
+```sql
+WITH 
+	AirlineAirportDelays AS (
+		SELECT F.Reporting_Airline AS Airline_Name, I.Name AS Airport_Name, AVG(F.DepDelayMinutes) AS Average_Delay
+		FROM al_perf F
+		JOIN L_AIRPORT_ID I ON F.OriginAirportID = I.ID
+		GROUP BY F.Reporting_Airline, I.Name),
+        
+	MaxDelaysAirline AS (
+		SELECT Airline_Name, Airport_Name,MAX(Average_Delay) AS Max_Avg_Delay
+		FROM AirlineAirportDelays
+		GROUP BY Airline_Name)
+SELECT MD.Airline_Name, MD.Airport_Name, MD.Max_Avg_Delay AS Average_Delay
+FROM MaxDelaysAirline MD;
+```
+- The first CTE computes the average delay for each airline–airport pair.
+
+- The second CTE ranks airports within each airline by highest average delay.
+
+- We extract only the worst-performing airport per airline.
+
+---
+
+## 3. Exploratory Data Analysis
+
+### 3.1 Worst-Performing Airport per Airline
+
+The bar chart below summarizes the highest average departure delay for each airline:
+
+![](../outputs/problem5/problem5_airline_worst_delay_bar.png)
+
+#### Key Observations
+
+- **HA (Hawaiian Airlines)** has the single worst-performing airport, with delays exceeding **145 minutes** on average.  
+- **9E, OH, and EV** also show severe delays at their worst airports, all above **90 minutes**.  
+- Low-cost or regional carriers such as **G4, F9, and NK** also perform poorly at certain airports, though to a slightly lesser degree.  
+- Major legacy airlines (**DL, AA, UA**) fall toward the middle, suggesting more consistent system-wide performance.  
+- **AS and WN** have the smallest worst-airport delays, indicating relatively stable operations even in their most delay-prone locations.  
+
+---
+
+## 4. Interpretation
+
+This problem highlights operational variability at the intersection of **airline × airport**:
+
+- Airlines with large delay spikes at specific airports may face regional constraints (weather, runway congestion, staffing limitations, or hub operations).  
+- Airlines showing smaller worst-airport delays likely maintain more stable scheduling and operations.  
+- The substantial spread — from ~150 minutes for HA to ~20 minutes for AS — indicates wide variation in how airlines manage disruptions at different airports.  
+- This finding also suggests areas where airlines might investigate targeted improvements.  
+
+---
+
+## 5. Summary of Findings
+
+- Every airline has at least one airport where delays are significantly higher than average.  
+- **Hawaiian Airlines (HA)** shows the highest worst-airport delay (~145 minutes).  
+- **AS and WN** demonstrate the lowest worst-airport delays (~20 minutes).  
+- There is considerable variation across carriers, reflecting differing fleet operations, route structures, and geographic challenges.  
+
+---
+
+## 6. Conclusion
+
+Problem 5 reveals important differences in operational performance depending on the airport.  
+
+By identifying each airline’s most problematic location, we gain insights that can inform resource planning, airport–airline coordination, and targeted performance improvements.
+
+

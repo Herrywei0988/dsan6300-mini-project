@@ -1,0 +1,32 @@
+project:
+  type: website
+  resources:
+    - audio
+  render:
+    - "*.qmd"
+    - "*.ipynb"
+    - "!xtra"
+
+website:
+  title: "Understanding U.S. Flight Performance: Delays, Traffic Patterns, and Operational Challenges"
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      
+      - text: "Report"
+        menu: 
+          - text: Problem 1
+            href: reports/problem1.qmd
+          - text: Problem 2
+            href: reports/problem2.qmd
+          - text: Problem 3
+            href: reports/problem3.qmd
+          - text: Problem 4
+            href: reports/problem4.qmd
+          - text: Problem 5
+            href: reports/problem5.qmd
+          - text: Problem 6
+            href: reports/problem6.qmd
+          - text: Problem 7
+            href: reports/problem7.qmd

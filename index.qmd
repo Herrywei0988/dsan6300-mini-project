@@ -1,0 +1,78 @@
+---
+jupyter: python3
+format:
+     html:
+          embed-resources: true
+          toc: true          
+          toc-location: right  
+          toc-title: "Navigation"
+---
+
+# Overview
+
+This mini-project analyzes U.S. domestic flight performance using a combination of **SQL data extraction** and **Python-based exploratory data analysis**.  
+Across seven analytical tasks, the report examines delays, cancellations, flight activity patterns, and airport–airline operational performance during **April 2018**.
+
+The objective is to extract actionable insights on airline reliability, airport congestion, and short-term travel trends by applying **database querying, data preprocessing, and visualization techniques**.
+
+---
+
+# Project Structure
+
+The analysis is organized into seven problem-specific sections:
+
+1. **Maximum Departure Delays** — Identifies the worst delay recorded by each airline.  
+2. **Early Departure Analysis** — Determines whether any airlines consistently depart ahead of schedule.  
+3. **Flight Volume by Weekday** — Ranks weekdays by total flights to reveal weekly travel patterns.  
+4. **Airports with the Highest Average Delays** — Finds where delays are most severe across all airports.  
+5. **Each Airline’s Worst Airport** — Detects airport–airline combinations with the highest operational delays.  
+6. **Cancellation Analysis**  
+   - **6A:** Total number of cancellations  
+   - **6B:** Most common cancellation reason for each airport  
+7. **3-Day Moving Average of Daily Flights** — Shows short-term fluctuations in flight activity.  
+
+Each section includes **SQL queries, data summaries, and Python-generated visualizations**.
+
+---
+
+# Dataset
+
+The dataset comes from the **U.S. Department of Transportation’s on-time performance records** and includes:
+
+- Flight dates  
+- Airline identifiers  
+- Delay metrics  
+- Cancellation codes  
+- Airport information  
+
+All data filtering and aggregation were performed in **MySQL**, with results exported as **CSV files** for further analysis.
+
+---
+
+# Methods Summary
+
+The analysis pipeline consists of:
+
+- **SQL Querying** — Extracting aggregated metrics using grouping, ranking, joins, and window functions  
+- **Python Preprocessing** — Cleaning CSV outputs, parsing dates, handling missing values  
+- **EDA & Visualization** — Using `pandas` and `matplotlib` to generate descriptive charts  
+- **Report Compilation** — Assembling the final narrative through **Quarto**  
+
+This end-to-end workflow ensures **reproducibility, clarity, and consistency** across all seven problems.
+
+---
+
+# How to Navigate This Report
+
+Refer to the **sidebar** to explore each problem individually.  
+Every section contains:
+
+- The SQL logic used  
+- Cleaned data outputs  
+- Visualizations  
+- Interpretations and conclusions  
+
+Together, these components provide a **comprehensive overview of operational patterns in U.S. domestic air travel**.
+
+
+

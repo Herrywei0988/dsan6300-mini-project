@@ -1,0 +1,132 @@
+---
+title: "Problem 6 — Most frequent reason for each departure airport"
+jupyter: python3
+format:
+     html:
+          embed-resources: true
+          toc: true          
+          toc-location: right  
+          toc-title: "Navigation"
+---
+
+## 1. Introduction
+
+Problem 6A asks us to determine whether the dataset contains any **canceled flights**.  
+A canceled flight is identified when the `canceled` field (or `cancellation_code`) indicates that the flight did not operate.
+
+This step serves as a precursor to Problem 6B, which analyzes cancellation reasons.
+
+---
+
+## 2. SQL Query
+
+The following SQL query counts how many flights in the dataset were canceled:
+
+```sql
+SELECT COUNT(*) AS num_canceled
+FROM al_perf
+WHERE Cancelled = 1;
+```
+
+- A value of 1 indicates a canceled flight.
+
+- This query returns a single count summarizing total cancellations.
+
+---
+
+## 3. Results
+
+### 3.1 If there's any canceled flights.
+The dataset contains:
+
+- **6,251 canceled flights**
+
+To visualize this result, a pie chart was generated:
+
+![](../outputs/problem6A/problem6A_pie.png)
+
+#### Key Observations
+- The dataset clearly contains canceled flights.  
+- Although canceled flights represent a small proportion of total flights, the absolute number is substantial (over six thousand flights).  
+- This justifies further analysis of why cancellations occurred (**Problem 6B**).  
+
+---
+
+### 3.2 Most frequent reason
+
+Problem 6A confirms that the dataset includes a significant number of canceled flights (6,251 total).
+With this confirmation, we proceed to Problem 6B to analyze cancellation reasons and airport-level patterns.
+
+```sql
+WITH 
+	CancellationCounts AS (
+		SELECT F.OriginAirportID AS Airport_ID, F.CancellationCode AS Reason_Code, COUNT(*) AS Cancel_Count
+		FROM al_perf F
+		WHERE F.Cancelled = 1
+		GROUP BY F.OriginAirportID, F.CancellationCode),
+	MaxCancellations AS (
+    SELECT Airport_ID, MAX(Cancel_Count) AS Max_Cancel_Count
+    FROM CancellationCounts
+    GROUP BY Airport_ID)
+    
+SELECT L_AIRPORT_ID.Name AS Airport_Name, L_CANCELATION.Reason AS Most_Frequent_Reason, CancellationCounts.Cancel_Count AS Number_of_Cancellations
+FROM MaxCancellations 
+JOIN CancellationCounts ON MaxCancellations.Airport_ID = CancellationCounts.Airport_ID 
+						AND MaxCancellations.Max_Cancel_Count = CancellationCounts.Cancel_Count
+JOIN L_AIRPORT_ID ON CancellationCounts.Airport_ID = L_AIRPORT_ID.ID
+JOIN L_CANCELATION ON CancellationCounts.Reason_Code = L_CANCELATION.Code;
+```
+
+- Counts cancellations per airport per reason
+
+- Ranks reasons within each airport
+
+- Returns only the top reason(s) for each airport
+
+---
+
+## 4. Exploratory Data Analysis
+
+### 4.1 Most Frequent Cancellation Reason (Across All Airports)
+
+The bar chart below summarizes how many airports have each cancellation-code category as their most common reason:
+![](../outputs/problem6B/problem6B_reason_bar.png)
+
+#### Key Observations
+- **Weather** is overwhelmingly the most common primary cancellation reason, dominating nearly **190 airports**.  
+- **Carrier issues** (e.g., maintenance, staffing) account for the second-largest group.  
+- **National Air System delays** (e.g., air traffic management) impact fewer than **40 airports**.  
+- **Security-related cancellations** are extremely rare.  
+
+This distribution is consistent with real-world aviation data: weather disruptions are the most common cause of airline cancellations.
+
+---
+
+### 4.2 Airports with the Most Total Cancellations
+
+To understand which airports experience the most operational disruption, the top 20 airports by cancellation volume were visualized:
+
+![](../outputs/problem6B/problem6B_top20_airport_bar.png)
+
+#### Insights
+- **Minneapolis–St. Paul International (MSP)** has the highest number of cancellations (~400).  
+- Major hubs such as **LaGuardia (LGA)**, **Charlotte (CLT)**, **Dallas/Fort Worth (DFW)**, and **Chicago O'Hare (ORD)** also appear prominently.  
+- This aligns with expectations: large, high-volume hubs have greater exposure to delays, weather disruptions, and system congestion.  
+
+---
+
+## 5. Summary of Findings
+
+- The dataset contains **6,251 cancellations**, and the most common reason across airports is **weather**.  
+- Weather is the top cancellation cause for nearly **190 airports**, far more than any other cause.  
+- Airports with the highest cancellation counts tend to be large national hubs with high traffic volume.  
+- Carrier-related cancellations form the second largest group, while national air system and security issues are far less common.  
+
+---
+
+## 6. Conclusion
+
+Problem 6B reveals a clear pattern: **weather is the dominant cause of flight cancellations across U.S. airports**.  
+This matches real-world expectations and highlights how external, uncontrollable factors play a major role in operational performance.  
+
+Additionally, major hub airports experience the highest cancellation volumes, underscoring their exposure to system-wide congestion and capacity constraints.

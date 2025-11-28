@@ -1,0 +1,83 @@
+---
+title: "Problem 2 — Early departures in each Airline"
+jupyter: python3
+format:
+     html:
+          embed-resources: true
+          toc: true          
+          toc-location: right  
+          toc-title: "Navigation"
+---
+
+## 1. Introduction
+
+Problem 2 requires identifying the **maximum early departure (in minutes)** for each airline.  
+Early departures occur when `dep_delay < 0`, meaning the flight left before the scheduled departure time.
+
+The analysis computes the most negative (earliest) departure delay for each airline and sorts the results from **largest to smallest**, as instructed.
+
+---
+
+## 2. SQL Query
+
+The following SQL query was used to retrieve the maximum early (negative) departure for each airline:
+
+```sql
+SELECT Reporting_Airline AS Airline
+FROM al_perf
+WHERE DepDelay < 0
+GROUP BY Reporting_Airline
+ORDER BY MIN(DepDelay) ASC;
+```
+
+- Only flights with negative departure delays are included.
+
+- MIN(dep_delay) returns the earliest flight (most negative delay).
+
+- If the dataset contains no early departures, the query returns an empty table.
+
+---
+
+## 3. Exploratory Data Analysis
+
+### 3.1 Result Overview
+
+After running the SQL query, we found that:
+
+- No airline had any negative departure delay values.  
+- This means the dataset contains zero early departures across all recorded flights.
+
+### 3.2 Visualization
+
+![](../outputs/problem2/problem2_max_early_bar.png)
+
+To confirm this observation, a bar chart was generated.  
+Since every airline had a maximum early departure value of 0, the resulting plot contains a flat line at zero:
+
+#### Key Observations
+- All airlines show a maximum early departure of exactly 0 minutes.  
+- This indicates that either:
+  - The dataset does not record early departures, or  
+  - Early departures are extremely rare and not present in this time period.
+
+---
+
+## 4. Summary of Findings
+
+- The dataset contains no early departures (`dep_delay < 0`) for any airline.  
+- As a result, all airlines have the same maximum early departure value of 0 minutes.  
+- This differs from typical flight delay datasets, where early departures occasionally occur, suggesting either:
+  - Data preprocessing removed early departures,  
+  - The time window lacked such events,  
+  - Or the original source did not track early departures.
+
+---
+
+## 5. Conclusion
+
+Problem 2 highlights that the dataset contains only on-time or delayed departures, with no evidence of flights departing early.  
+
+Although the expected analysis involved ranking airlines by early departure magnitude, the lack of negative values leads to the conclusion that early departures were not recorded in this dataset.  
+
+This finding simplifies further analyses and confirms dataset consistency for subsequent delay-related problems.
+

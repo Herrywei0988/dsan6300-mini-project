@@ -1,0 +1,93 @@
+---
+title: "Problem 3 — Rank days of the week by the number of flights"
+jupyter: python3
+format:
+     html:
+          embed-resources: true
+          toc: true          
+          toc-location: right  
+          toc-title: "Navigation"
+---
+
+## 1. Introduction
+
+Problem 3 asks us to identify how many flights were performed on each day of the week across all airlines.  
+The results must include:
+
+1. The name of the weekday  
+2. The number of flights  
+3. The ranking of weekdays
+
+This analysis helps determine which days experience the highest traffic volumes and provides operational insight for scheduling and resource allocation.
+
+---
+
+## 2. SQL Query
+
+The following SQL query was used to compute flight counts by weekday:
+
+```sql
+SELECT 
+    DayOfWeek,
+    COUNT(*) AS num_flights,
+    RANK() OVER (ORDER BY COUNT(*) DESC) AS rank_flights
+FROM al_perf
+WHERE DayOfWeek BETWEEN 1 AND 7   
+GROUP BY DayOfWeek
+ORDER BY num_flights DESC;
+```
+- weekday is assumed to be a derived field or stored in the dataset.
+
+- RANK() is used because multiple days could theoretically tie for number of flights.
+
+- Sorting by rank ensures the busiest day appears first.
+
+---
+
+## 3. Exploratory Data Analysis
+
+### 3.1 Number of Flights by Weekday
+
+The bar chart below visualizes total flight counts by day of the week:
+
+![](../outputs/problem3/problem3_weekday_bar.png)
+
+#### Key Observations
+- Monday is the busiest day, with over 104,000 flights.  
+- Sunday follows closely.  
+- Traffic gradually declines toward mid-week.  
+- Saturday is the least busy day, with significantly fewer flights than all other days.  
+
+This pattern aligns with typical U.S. aviation behavior, where weekday business travel drives higher flight volumes early in the week.
+
+---
+
+### 3.2 Flight Distribution by Percentage
+
+To better understand the relative proportions across the week, a pie chart was generated:
+![](../outputs/problem3/problem3_weekday_pie.png)
+
+#### Insights from the Pie Chart
+- Monday accounts for approximately 17.4% of weekly flights.  
+- Sunday represents 16.6%, also notably high.  
+- Tuesday–Friday each account for around 13–14%.  
+- Saturday contributes only 11.1%, confirming it is the slowest day.  
+
+The distribution shows a clear drop-off during weekends, reflecting reduced business travel.
+
+---
+
+## 4. Summary of Findings
+
+- Monday is the busiest travel day, ranking #1 in weekly flight counts.  
+- Saturday is the least busy day, with the lowest flight activity.  
+- Most weekdays (Tuesday–Friday) show similar levels of traffic.  
+- The data suggests a strong weekday focus in U.S. flight operations, with lighter weekend activity.  
+
+---
+
+## 5. Conclusion
+
+Problem 3 highlights a clear weekly pattern in flight traffic, with Monday and Sunday being peak days and Saturday being the slowest.  
+
+These insights can guide staffing, scheduling, maintenance planning, and resource allocation across airports and airlines.

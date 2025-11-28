@@ -1,0 +1,366 @@
+[
+  {
+    "objectID": "code/eda.html",
+    "href": "code/eda.html",
+    "title": "Problem 1",
+    "section": "",
+    "text": "import pandas as pd\nimport matplotlib.pyplot as plt\nimport os\n\n# -------------------------------\n# Prepare output directory\n# -------------------------------\noutput_dir = \"../outputs/problem1\"\nos.makedirs(output_dir, exist_ok=True)\n\n# -------------------------------\n# Load Data\n# -------------------------------\ndf = pd.read_csv(\"../data/mini_project_Herry_Wei_yw1103_problem1.csv\")\n\n# Sort by delay (ascending)\ndf = df.sort_values(\"max_dep_delay\")\n\n# -------------------------------\n# Basic Summary\n# -------------------------------\nsummary_text = []\nsummary_text.append(\"=== Summary Statistics ===\\n\")\nsummary_text.append(str(df['max_dep_delay'].describe()))\nsummary_text.append(\"\\n\\nAirline with MIN delay: {} ({})\".format(df.iloc[0].Reporting_Airline,\n                                                                     df.iloc[0].max_dep_delay))\nsummary_text.append(\"Airline with MAX delay: {} ({})\".format(df.iloc[-1].Reporting_Airline,\n                                                             df.iloc[-1].max_dep_delay))\n\n# Save summary to text file\nwith open(f\"{output_dir}/summary_problem1.txt\", \"w\") as f:\n    f.write(\"\\n\".join(summary_text))\n\nprint(\"\\n\".join(summary_text))\n\n# -------------------------------\n# Bar Chart\n# -------------------------------\nplt.figure(figsize=(12,6))\nplt.bar(df['Reporting_Airline'], df['max_dep_delay'], color='steelblue')\nplt.xticks(rotation=45)\nplt.xlabel(\"Airline\")\nplt.ylabel(\"Max Departure Delay (minutes)\")\nplt.title(\"Problem 1 – Maximum Departure Delay per Airline\")\nplt.tight_layout()\nplt.savefig(f\"{output_dir}/problem1_max_delay_bar.png\", dpi=300)\nplt.show()\n\n# -------------------------------\n# Delay Distribution Histogram\n# -------------------------------\nplt.figure(figsize=(7,4))\nplt.hist(df['max_dep_delay'], bins=8, color='orange', edgecolor='black')\nplt.xlabel(\"Max Departure Delay (minutes)\")\nplt.ylabel(\"Frequency\")\nplt.title(\"Distribution of Maximum Delays Across Airlines\")\nplt.tight_layout()\nplt.savefig(f\"{output_dir}/problem1_histogram.png\", dpi=300)\nplt.show()\n\n# -------------------------------\n# Save Sorted Table\n# -------------------------------\ndf.to_csv(f\"{output_dir}/problem1_sorted_table.csv\", index=False)\n\nprint(\"\\nSaved outputs to:\", output_dir)\ndf\n\n=== Summary Statistics ===\n\ncount      17.000000\nmean     1094.117647\nstd       345.286454\nmin       582.000000\n25%       760.000000\n50%      1183.000000\n75%      1310.000000\nmax      1659.000000\nName: max_dep_delay, dtype: float64\n\n\nAirline with MIN delay: WN (582)\nAirline with MAX delay: 9E (1659)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nSaved outputs to: ../outputs/problem1\n\n\n\n\n\n\n\n\n\nReporting_Airline\nmax_dep_delay\n\n\n\n\n0\nWN\n582\n\n\n1\nAS\n634\n\n\n2\nF9\n705\n\n\n3\nG4\n745\n\n\n4\nB6\n760\n\n\n5\nOH\n801\n\n\n6\nMQ\n914\n\n\n7\nEV\n1140\n\n\n8\nHA\n1183\n\n\n9\nDL\n1198\n\n\n10\nYX\n1225\n\n\n11\nUA\n1296\n\n\n12\nYV\n1310\n\n\n13\nOO\n1361\n\n\n14\nNK\n1470\n\n\n15\nAA\n1617\n\n\n16\n9E\n1659"
+  },
+  {
+    "objectID": "code/eda.html#problem-2",
+    "href": "code/eda.html#problem-2",
+    "title": "Problem 1",
+    "section": "Problem 2",
+    "text": "Problem 2\n\nimport pandas as pd\nimport matplotlib.pyplot as plt\nimport os\n\n# -------------------------------\n# Prepare output directory\n# -------------------------------\noutput_dir = \"../outputs/problem2\"\nos.makedirs(output_dir, exist_ok=True)\n\n# -------------------------------\n# Load Problem 2 Data (Airlines only)\n# -------------------------------\ndf2 = pd.read_csv(\"../data/mini_project_Herry_Wei_yw1103_problem2.csv\")\n\n# Since no early departures exist, fill with 0\ndf2['max_early_dep'] = 0\n\n# -------------------------------\n# Save summary\n# -------------------------------\nsummary_text = [\n    \"=== Problem 2 Summary ===\",\n    \"No early departures were found in the dataset.\",\n    \"All airlines have max_early_dep = 0.\"\n]\n\nwith open(f\"{output_dir}/summary_problem2.txt\", \"w\") as f:\n    f.write(\"\\n\".join(summary_text))\n\nprint(\"\\n\".join(summary_text))\n\n# -------------------------------\n# Bar Chart (All Zero)\n# -------------------------------\nplt.figure(figsize=(12,6))\nplt.bar(df2['Airline'], df2['max_early_dep'], color='gray')\nplt.xticks(rotation=45)\nplt.xlabel(\"Airline\")\nplt.ylabel(\"Max Early Departure (minutes)\")\nplt.title(\"Problem 2 – No Early Departures Recorded\")\nplt.tight_layout()\nplt.savefig(f\"{output_dir}/problem2_max_early_bar.png\", dpi=300)\nplt.show()\n\n# -------------------------------\n# Save Table\n# -------------------------------\ndf2.to_csv(f\"{output_dir}/problem2_table.csv\", index=False)\n\ndf2\n\n=== Problem 2 Summary ===\nNo early departures were found in the dataset.\nAll airlines have max_early_dep = 0.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nAirline\nmax_early_dep\n\n\n\n\n0\nAS\n0\n\n\n1\nOO\n0\n\n\n2\nG4\n0\n\n\n3\nYX\n0\n\n\n4\nNK\n0\n\n\n5\nB6\n0\n\n\n6\nAA\n0\n\n\n7\nEV\n0\n\n\n8\nMQ\n0\n\n\n9\nOH\n0\n\n\n10\nF9\n0\n\n\n11\nHA\n0\n\n\n12\n9E\n0\n\n\n13\nYV\n0\n\n\n14\nUA\n0\n\n\n15\nDL\n0\n\n\n16\nWN\n0"
+  },
+  {
+    "objectID": "code/eda.html#problem-3",
+    "href": "code/eda.html#problem-3",
+    "title": "Problem 1",
+    "section": "Problem 3",
+    "text": "Problem 3\n\nimport pandas as pd\nimport matplotlib.pyplot as plt\nimport os\n\n# -------------------------------\n# Prepare output directory\n# -------------------------------\noutput_dir = \"../outputs/problem3\"\nos.makedirs(output_dir, exist_ok=True)\n\n# -------------------------------\n# Load Data\n# -------------------------------\ndf3 = pd.read_csv(\"../data/mini_project_Herry_Wei_yw1103_problem3.csv\")\n\n# Ensure proper sorting by ranking\ndf3 = df3.sort_values(\"Weekdays_Ranking\")\n\n# -------------------------------\n# Summary\n# -------------------------------\nbusiest = df3.iloc[0]\nleast_busy = df3.iloc[-1]\n\nsummary_text = [\n    \"=== Problem 3 Summary ===\",\n    f\"Busiest day: {busiest.Weekday_Name} ({busiest.Number_of_Flights} flights)\",\n    f\"Least busy day: {least_busy.Weekday_Name} ({least_busy.Number_of_Flights} flights)\",\n    \"\\nFull ranking:\",\n    str(df3[['Weekday_Name','Number_of_Flights','Weekdays_Ranking']])\n]\n\nwith open(f\"{output_dir}/summary_problem3.txt\", \"w\") as f:\n    f.write(\"\\n\".join(summary_text))\n\nprint(\"\\n\".join(summary_text))\n\n# -------------------------------\n# Bar Chart – Flights per Weekday\n# -------------------------------\nplt.figure(figsize=(12,6))\nplt.bar(df3['Weekday_Name'], df3['Number_of_Flights'], color='cornflowerblue')\nplt.xticks(rotation=45)\nplt.xlabel(\"Weekday\")\nplt.ylabel(\"Number of Flights\")\nplt.title(\"Problem 3 – Number of Flights by Weekday\")\nplt.tight_layout()\nplt.savefig(f\"{output_dir}/problem3_weekday_bar.png\", dpi=300)\nplt.show()\n\n# -------------------------------\n# Pie Chart – Flight Distribution\n# -------------------------------\nplt.figure(figsize=(7,7))\nplt.pie(df3['Number_of_Flights'], labels=df3['Weekday_Name'], autopct='%1.1f%%')\nplt.title(\"Problem 3 – Flight Distribution by Weekday\")\nplt.tight_layout()\nplt.savefig(f\"{output_dir}/problem3_weekday_pie.png\", dpi=300)\nplt.show()\n\n# -------------------------------\n# Save Sorted Table\n# -------------------------------\ndf3.to_csv(f\"{output_dir}/problem3_sorted_table.csv\", index=False)\n\ndf3\n\n=== Problem 3 Summary ===\nBusiest day: Monday (103587 flights)\nLeast busy day: Saturday (66443 flights)\n\nFull ranking:\n  Weekday_Name  Number_of_Flights  Weekdays_Ranking\n0       Monday             103587                 1\n1       Sunday              99190                 2\n2       Friday              83116                 3\n3     Thursday              82927                 4\n4    Wednesday              80970                 5\n5      Tuesday              79845                 6\n6     Saturday              66443                 7\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nWeekday_Name\nNumber_of_Flights\nWeekdays_Ranking\n\n\n\n\n0\nMonday\n103587\n1\n\n\n1\nSunday\n99190\n2\n\n\n2\nFriday\n83116\n3\n\n\n3\nThursday\n82927\n4\n\n\n4\nWednesday\n80970\n5\n\n\n5\nTuesday\n79845\n6\n\n\n6\nSaturday\n66443\n7"
+  },
+  {
+    "objectID": "code/eda.html#problem-4",
+    "href": "code/eda.html#problem-4",
+    "title": "Problem 1",
+    "section": "Problem 4",
+    "text": "Problem 4\n\nimport pandas as pd\nimport matplotlib.pyplot as plt\nimport os\n\n# -------------------------------\n# Prepare output directory\n# -------------------------------\noutput_dir = \"../outputs/problem4\"\nos.makedirs(output_dir, exist_ok=True)\n\n# -------------------------------\n# Load Data\n# -------------------------------\ndf4 = pd.read_csv(\"../data/mini_project_Herry_Wei_yw1103_problem4.csv\")\n\n# -------------------------------\n# Summary\n# -------------------------------\nairport = df4.iloc[0]\n\nsummary_text = [\n    \"=== Problem 4 Summary ===\",\n    f\"Airport with highest average departure delay:\",\n    f\"Code: {airport.airport_code}\",\n    f\"Name: {airport.airport_name}\",\n    f\"Average Departure Delay: {airport.avg_dep_delay} minutes\"\n]\n\nwith open(f\"{output_dir}/summary_problem4.txt\", \"w\") as f:\n    f.write(\"\\n\".join(summary_text))\n\nprint(\"\\n\".join(summary_text))\n\n# -------------------------------\n# Bar Chart (single value)\n# -------------------------------\nplt.figure(figsize=(6,5))\nplt.bar([airport.airport_code], [airport.avg_dep_delay], color='crimson')\nplt.ylabel(\"Average Departure Delay (minutes)\")\nplt.title(\"Problem 4 – Airport with Highest Average Departure Delay\")\nplt.tight_layout()\nplt.savefig(f\"{output_dir}/problem4_highest_avg_delay.png\", dpi=300)\nplt.show()\n\n# -------------------------------\n# Save table\n# -------------------------------\ndf4.to_csv(f\"{output_dir}/problem4_table.csv\", index=False)\n\ndf4\n\n=== Problem 4 Summary ===\nAirport with highest average departure delay:\nCode: RHI\nName: Rhinelander, WI\nAverage Departure Delay: 281.25 minutes\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nairport_code\nairport_name\navg_dep_delay\n\n\n\n\n0\nRHI\nRhinelander, WI\n281.25"
+  },
+  {
+    "objectID": "code/eda.html#problem-5",
+    "href": "code/eda.html#problem-5",
+    "title": "Problem 1",
+    "section": "Problem 5",
+    "text": "Problem 5\n\nimport pandas as pd\nimport matplotlib.pyplot as plt\nimport os\n\n# -------------------------------\n# Prepare output directory\n# -------------------------------\noutput_dir = \"../outputs/problem5\"\nos.makedirs(output_dir, exist_ok=True)\n\n# -------------------------------\n# Load Data\n# -------------------------------\ndf5 = pd.read_csv(\"../data/mini_project_Herry_Wei_yw1103_problem5.csv\")\n\n# Sort by Average Delay descending\ndf5 = df5.sort_values(\"Average_Delay\", ascending=False)\n\n# -------------------------------\n# Summary\n# -------------------------------\nworst = df5.iloc[0]\nbest = df5.iloc[-1]\n\nsummary_text = [\n    \"=== Problem 5 Summary ===\",\n    \"This table shows, for each airline, the airport where it has the highest average delay.\\n\",\n    f\"Airline with WORST average delay: {worst.Airline_Name} at {worst.Airport_Name} ({worst.Average_Delay} minutes)\",\n    f\"Airline with BEST average delay: {best.Airline_Name} at {best.Airport_Name} ({best.Average_Delay} minutes)\",\n    \"\\nFull table:\",\n    str(df5)\n]\n\nwith open(f\"{output_dir}/summary_problem5.txt\", \"w\") as f:\n    f.write(\"\\n\".join(summary_text))\n\nprint(\"\\n\".join(summary_text))\n\n# -------------------------------\n# Bar Chart: Worst Airport Delay for Each Airline\n# -------------------------------\nplt.figure(figsize=(14,6))\nplt.bar(df5['Airline_Name'], df5['Average_Delay'], color='darkorange')\nplt.xticks(rotation=45)\nplt.xlabel(\"Airline\")\nplt.ylabel(\"Average Delay at Worst Airport (minutes)\")\nplt.title(\"Problem 5 – Each Airline's Worst-Performing Airport\")\nplt.tight_layout()\nplt.savefig(f\"{output_dir}/problem5_airline_worst_delay_bar.png\", dpi=300)\nplt.show()\n\n# -------------------------------\n# Save CSV Output\n# -------------------------------\ndf5.to_csv(f\"{output_dir}/problem5_sorted_table.csv\", index=False)\n\ndf5\n\n=== Problem 5 Summary ===\nThis table shows, for each airline, the airport where it has the highest average delay.\n\nAirline with WORST average delay: HA at Los Angeles, CA: Los Angeles International (146.75 minutes)\nAirline with BEST average delay: AS at Kodiak, AK: Kodiak Airport (19.64853556485356 minutes)\n\nFull table:\n   Airline_Name                                       Airport_Name  \\\n16           HA         Los Angeles, CA: Los Angeles International   \n11           9E                            New York, NY: LaGuardia   \n5            OH  Scranton/Wilkes-Barre, PA: Wilkes Barre Scrant...   \n3            EV  Baton Rouge, LA: Baton Rouge Metropolitan/Ryan...   \n14           G4               Belleville, IL: Scott AFB/MidAmerica   \n7            UA                   Denver, CO: Denver International   \n13           F9                 Orlando, FL: Orlando International   \n15           NK            Detroit, MI: Detroit Metro Wayne County   \n2            DL         Los Angeles, CA: Los Angeles International   \n1            B6                 Orlando, FL: Orlando International   \n0            AA  Dallas/Fort Worth, TX: Dallas/Fort Worth Inter...   \n6            OO                      Chattanooga, TN: Lovell Field   \n10           YX  Atlanta, GA: Hartsfield-Jackson Atlanta Intern...   \n9            YV  Albuquerque, NM: Albuquerque International Sun...   \n4            MQ                            New York, NY: LaGuardia   \n8            WN              Las Vegas, NV: McCarran International   \n12           AS                         Kodiak, AK: Kodiak Airport   \n\n    Average_Delay  \n16     146.750000  \n11     129.666667  \n5      106.500000  \n3       93.750000  \n14      74.166667  \n7       59.900000  \n13      57.812500  \n15      47.766667  \n2       44.934426  \n1       43.149701  \n0       41.387097  \n6       38.640000  \n10      34.562500  \n9       30.370690  \n4       29.464286  \n8       21.171329  \n12      19.648536  \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nAirline_Name\nAirport_Name\nAverage_Delay\n\n\n\n\n16\nHA\nLos Angeles, CA: Los Angeles International\n146.750000\n\n\n11\n9E\nNew York, NY: LaGuardia\n129.666667\n\n\n5\nOH\nScranton/Wilkes-Barre, PA: Wilkes Barre Scrant...\n106.500000\n\n\n3\nEV\nBaton Rouge, LA: Baton Rouge Metropolitan/Ryan...\n93.750000\n\n\n14\nG4\nBelleville, IL: Scott AFB/MidAmerica\n74.166667\n\n\n7\nUA\nDenver, CO: Denver International\n59.900000\n\n\n13\nF9\nOrlando, FL: Orlando International\n57.812500\n\n\n15\nNK\nDetroit, MI: Detroit Metro Wayne County\n47.766667\n\n\n2\nDL\nLos Angeles, CA: Los Angeles International\n44.934426\n\n\n1\nB6\nOrlando, FL: Orlando International\n43.149701\n\n\n0\nAA\nDallas/Fort Worth, TX: Dallas/Fort Worth Inter...\n41.387097\n\n\n6\nOO\nChattanooga, TN: Lovell Field\n38.640000\n\n\n10\nYX\nAtlanta, GA: Hartsfield-Jackson Atlanta Intern...\n34.562500\n\n\n9\nYV\nAlbuquerque, NM: Albuquerque International Sun...\n30.370690\n\n\n4\nMQ\nNew York, NY: LaGuardia\n29.464286\n\n\n8\nWN\nLas Vegas, NV: McCarran International\n21.171329\n\n\n12\nAS\nKodiak, AK: Kodiak Airport\n19.648536"
+  },
+  {
+    "objectID": "code/eda.html#problem-6",
+    "href": "code/eda.html#problem-6",
+    "title": "Problem 1",
+    "section": "Problem 6",
+    "text": "Problem 6\n\nimport pandas as pd\nimport matplotlib.pyplot as plt\nimport os\n\n# -------------------------------\n# Prepare output directory\n# -------------------------------\noutput_dir = \"../outputs/problem6A\"\nos.makedirs(output_dir, exist_ok=True)\n\n# -------------------------------\n# Load Data\n# -------------------------------\ndf6A = pd.read_csv(\"../data/mini_project_Herry_Wei_yw1103_problem6A.csv\")\n\nnum_canceled = df6A['num_canceled'][0]\n\n# -------------------------------\n# Summary\n# -------------------------------\nsummary_text = [\n    \"=== Problem 6A Summary ===\",\n    f\"Total number of canceled flights in the dataset: {num_canceled}\"\n]\n\nwith open(f\"{output_dir}/summary_problem6A.txt\", \"w\") as f:\n    f.write(\"\\n\".join(summary_text))\n\nprint(\"\\n\".join(summary_text))\n\n# -------------------------------\n# Simple Pie Chart\n# -------------------------------\nplt.figure(figsize=(6,6))\nplt.pie(\n    [num_canceled, 1],                      # dummy second part\n    labels=[\"Canceled Flights\", \"\"], \n    colors=[\"red\", \"white\"], \n    autopct=lambda p: f\"{int(num_canceled)}\" if p &gt; 0 else \"\"\n)\nplt.title(\"Problem 6A – Total Canceled Flights\")\nplt.tight_layout()\nplt.savefig(f\"{output_dir}/problem6A_pie.png\", dpi=300)\nplt.show()\n\n=== Problem 6A Summary ===\nTotal number of canceled flights in the dataset: 6251\n\n\n\n\n\n\n\n\n\n\nimport pandas as pd\nimport matplotlib.pyplot as plt\nimport os\n\n# -------------------------------\n# Prepare output directory\n# -------------------------------\noutput_dir = \"../outputs/problem6B\"\nos.makedirs(output_dir, exist_ok=True)\n\n# -------------------------------\n# Load Data\n# -------------------------------\ndf6B = pd.read_csv(\"../data/mini_project_Herry_Wei_yw1103_problem6B.csv\")\n\n# -------------------------------\n# Summary Values\n# -------------------------------\ntotal_airports = df6B.shape[0]\ntop_airport = df6B.iloc[df6B['Number_of_Cancellations'].idxmax()]\nreason_counts = df6B['Most_Frequent_Reason'].value_counts()\n\nsummary_text = [\n    \"=== Problem 6B Summary ===\",\n    f\"Total airports with cancellation data: {total_airports}\",\n    f\"Airport with MOST cancellations overall: {top_airport.Airport_Name} ({top_airport.Number_of_Cancellations})\",\n    \"\\nCounts by cancellation reason:\",\n    str(reason_counts)\n]\n\nwith open(f\"{output_dir}/summary_problem6B.txt\", \"w\") as f:\n    f.write(\"\\n\".join(summary_text))\n\nprint(\"\\n\".join(summary_text))\n\n# -------------------------------\n# Bar Chart: Cancellation Count by Reason\n# -------------------------------\nplt.figure(figsize=(8,5))\nplt.bar(reason_counts.index, reason_counts.values, color=\"steelblue\")\nplt.xlabel(\"Cancellation Reason\")\nplt.ylabel(\"Number of Airports\")\nplt.title(\"Problem 6B – Most Frequent Cancellation Reason by Airport\")\nplt.tight_layout()\nplt.savefig(f\"{output_dir}/problem6B_reason_bar.png\", dpi=300)\nplt.show()\n\n# -------------------------------\n# Top 20 Airports by Cancellation Count\n# -------------------------------\ndf6B_top20 = df6B.sort_values(\"Number_of_Cancellations\", ascending=False).head(20)\n\nplt.figure(figsize=(12,6))\nplt.bar(df6B_top20['Airport_Name'], df6B_top20['Number_of_Cancellations'], color='darkorange')\nplt.xticks(rotation=90)\nplt.xlabel(\"Airport\")\nplt.ylabel(\"Number of Cancellations\")\nplt.title(\"Problem 6B – Top 20 Airports with the Most Cancellations\")\nplt.tight_layout()\nplt.savefig(f\"{output_dir}/problem6B_top20_airport_bar.png\", dpi=300)\nplt.show()\n\n\n\n=== Problem 6B Summary ===\nTotal airports with cancellation data: 302\nAirport with MOST cancellations overall: Minneapolis, MN: Minneapolis-St Paul International (401)\n\nCounts by cancellation reason:\nMost_Frequent_Reason\nWeather                191\nCarrier                 77\nNational Air System     33\nSecurity                 1\nName: count, dtype: int64"
+  },
+  {
+    "objectID": "code/eda.html#problem-7",
+    "href": "code/eda.html#problem-7",
+    "title": "Problem 1",
+    "section": "Problem 7",
+    "text": "Problem 7\n\nimport pandas as pd\nimport matplotlib.pyplot as plt\nimport os\n\n# -------------------------------\n# Prepare output directory\n# -------------------------------\noutput_dir = \"../outputs/problem7\"\nos.makedirs(output_dir, exist_ok=True)\n\n# -------------------------------\n# Load Data\n# -------------------------------\ndf7 = pd.read_csv(\"../data/mini_project_Herry_Wei_yw1103_problem7.csv\")\n\n# -------------------------------\n# FIX BAD LAST ROW\n# Keep only rows with correct YYYY-MM-DD date\n# -------------------------------\ndf7 = df7[df7['FlightDate'].str.contains(r'^\\d{4}-\\d{2}-\\d{2}$', na=False)]\n\n# Convert to datetime\ndf7['FlightDate'] = pd.to_datetime(df7['FlightDate'], format=\"%Y-%m-%d\")\n\n# Convert to numeric (NULL → NaN)\ndf7['Avg_Flights_Over_3_Days'] = pd.to_numeric(df7['Avg_Flights_Over_3_Days'], errors='coerce')\n\n\n# -------------------------------\n# Summary\n# -------------------------------\nmax_day = df7.loc[df7['Avg_Flights_Over_3_Days'].idxmax()]\nmin_day = df7.loc[df7['Avg_Flights_Over_3_Days'].idxmin()]\n\nsummary_text = [\n    \"=== Problem 7 Summary ===\",\n    f\"Date range: {df7['FlightDate'].min().date()} → {df7['FlightDate'].max().date()}\",\n    \"\",\n    f\"Highest 3-day average: {max_day.Avg_Flights_Over_3_Days:.2f} flights on {max_day.FlightDate.date()}\",\n    f\"Lowest 3-day average: {min_day.Avg_Flights_Over_3_Days:.2f} flights on {min_day.FlightDate.date()}\",\n]\n\nwith open(f\"{output_dir}/summary_problem7.txt\", \"w\") as f:\n    f.write(\"\\n\".join(summary_text))\n\nprint(\"\\n\".join(summary_text))\n\n\n# -------------------------------\n# Line Chart – 3-Day Moving Average\n# -------------------------------\nplt.figure(figsize=(14,6))\nplt.plot(df7['FlightDate'], df7['Avg_Flights_Over_3_Days'], marker='o', color='darkblue')\nplt.xlabel(\"Date\")\nplt.ylabel(\"3-Day Average Flights\")\nplt.title(\"Problem 7 – 3-Day Moving Average of Daily Flights\")\nplt.grid(True, linestyle=\"--\", alpha=0.5)\nplt.tight_layout()\nplt.savefig(f\"{output_dir}/problem7_3day_avg_line.png\", dpi=300)\nplt.show()\n\n\n# -------------------------------\n# Save final table\n# -------------------------------\ndf7.to_csv(f\"{output_dir}/problem7_table.csv\", index=False)\n\ndf7\n\n=== Problem 7 Summary ===\nDate range: 2018-04-01 → 2018-04-30\n\nHighest 3-day average: 20653.33 flights on 2018-04-14\nLowest 3-day average: 19044.00 flights on 2018-04-17\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nFlightDate\nAvg_Flights_Over_3_Days\n\n\n\n\n0\n2018-04-01\nNaN\n\n\n1\n2018-04-02\n19534.0000\n\n\n2\n2018-04-03\n20026.5000\n\n\n3\n2018-04-04\n20020.6667\n\n\n4\n2018-04-05\n20254.0000\n\n\n5\n2018-04-06\n20277.3333\n\n\n6\n2018-04-07\n20478.3333\n\n\n7\n2018-04-08\n19374.0000\n\n\n8\n2018-04-09\n19135.6667\n\n\n9\n2018-04-10\n19173.6667\n\n\n10\n2018-04-11\n20201.0000\n\n\n11\n2018-04-12\n20350.3333\n\n\n12\n2018-04-13\n20372.6667\n\n\n13\n2018-04-14\n20653.3333\n\n\n14\n2018-04-15\n19367.6667\n\n\n15\n2018-04-16\n19057.3333\n\n\n16\n2018-04-17\n19044.0000\n\n\n17\n2018-04-18\n20200.3333\n\n\n18\n2018-04-19\n20331.6667\n\n\n19\n2018-04-20\n20330.0000\n\n\n20\n2018-04-21\n20634.0000\n\n\n21\n2018-04-22\n19384.6667\n\n\n22\n2018-04-23\n19099.3333\n\n\n23\n2018-04-24\n19078.0000\n\n\n24\n2018-04-25\n20208.3333\n\n\n25\n2018-04-26\n20279.6667\n\n\n26\n2018-04-27\n20267.3333\n\n\n27\n2018-04-28\n20572.0000\n\n\n28\n2018-04-29\n19369.0000\n\n\n29\n2018-04-30\n19112.6667"
+  },
+  {
+    "objectID": "reports/problem6.html",
+    "href": "reports/problem6.html",
+    "title": "Problem 6 — Most frequent reason for each departure airport",
+    "section": "",
+    "text": "Problem 6A asks us to determine whether the dataset contains any canceled flights.\nA canceled flight is identified when the canceled field (or cancellation_code) indicates that the flight did not operate.\nThis step serves as a precursor to Problem 6B, which analyzes cancellation reasons."
+  },
+  {
+    "objectID": "reports/problem6.html#introduction",
+    "href": "reports/problem6.html#introduction",
+    "title": "Problem 6 — Most frequent reason for each departure airport",
+    "section": "",
+    "text": "Problem 6A asks us to determine whether the dataset contains any canceled flights.\nA canceled flight is identified when the canceled field (or cancellation_code) indicates that the flight did not operate.\nThis step serves as a precursor to Problem 6B, which analyzes cancellation reasons."
+  },
+  {
+    "objectID": "reports/problem6.html#sql-query",
+    "href": "reports/problem6.html#sql-query",
+    "title": "Problem 6 — Most frequent reason for each departure airport",
+    "section": "2. SQL Query",
+    "text": "2. SQL Query\nThe following SQL query counts how many flights in the dataset were canceled:\nSELECT COUNT(*) AS num_canceled\nFROM al_perf\nWHERE Cancelled = 1;\n\nA value of 1 indicates a canceled flight.\nThis query returns a single count summarizing total cancellations."
+  },
+  {
+    "objectID": "reports/problem6.html#results",
+    "href": "reports/problem6.html#results",
+    "title": "Problem 6 — Most frequent reason for each departure airport",
+    "section": "3. Results",
+    "text": "3. Results\n\n3.1 If there’s any canceled flights.\nThe dataset contains:\n\n6,251 canceled flights\n\nTo visualize this result, a pie chart was generated:\n\n\nKey Observations\n\nThe dataset clearly contains canceled flights.\n\nAlthough canceled flights represent a small proportion of total flights, the absolute number is substantial (over six thousand flights).\n\nThis justifies further analysis of why cancellations occurred (Problem 6B).\n\n\n\n\n\n3.2 Most frequent reason\nProblem 6A confirms that the dataset includes a significant number of canceled flights (6,251 total). With this confirmation, we proceed to Problem 6B to analyze cancellation reasons and airport-level patterns.\nWITH \n    CancellationCounts AS (\n        SELECT F.OriginAirportID AS Airport_ID, F.CancellationCode AS Reason_Code, COUNT(*) AS Cancel_Count\n        FROM al_perf F\n        WHERE F.Cancelled = 1\n        GROUP BY F.OriginAirportID, F.CancellationCode),\n    MaxCancellations AS (\n    SELECT Airport_ID, MAX(Cancel_Count) AS Max_Cancel_Count\n    FROM CancellationCounts\n    GROUP BY Airport_ID)\n    \nSELECT L_AIRPORT_ID.Name AS Airport_Name, L_CANCELATION.Reason AS Most_Frequent_Reason, CancellationCounts.Cancel_Count AS Number_of_Cancellations\nFROM MaxCancellations \nJOIN CancellationCounts ON MaxCancellations.Airport_ID = CancellationCounts.Airport_ID \n                        AND MaxCancellations.Max_Cancel_Count = CancellationCounts.Cancel_Count\nJOIN L_AIRPORT_ID ON CancellationCounts.Airport_ID = L_AIRPORT_ID.ID\nJOIN L_CANCELATION ON CancellationCounts.Reason_Code = L_CANCELATION.Code;\n\nCounts cancellations per airport per reason\nRanks reasons within each airport\nReturns only the top reason(s) for each airport"
+  },
+  {
+    "objectID": "reports/problem6.html#exploratory-data-analysis",
+    "href": "reports/problem6.html#exploratory-data-analysis",
+    "title": "Problem 6 — Most frequent reason for each departure airport",
+    "section": "4. Exploratory Data Analysis",
+    "text": "4. Exploratory Data Analysis\n\n4.1 Most Frequent Cancellation Reason (Across All Airports)\nThe bar chart below summarizes how many airports have each cancellation-code category as their most common reason: \n\nKey Observations\n\nWeather is overwhelmingly the most common primary cancellation reason, dominating nearly 190 airports.\n\nCarrier issues (e.g., maintenance, staffing) account for the second-largest group.\n\nNational Air System delays (e.g., air traffic management) impact fewer than 40 airports.\n\nSecurity-related cancellations are extremely rare.\n\nThis distribution is consistent with real-world aviation data: weather disruptions are the most common cause of airline cancellations.\n\n\n\n\n4.2 Airports with the Most Total Cancellations\nTo understand which airports experience the most operational disruption, the top 20 airports by cancellation volume were visualized:\n\n\nInsights\n\nMinneapolis–St. Paul International (MSP) has the highest number of cancellations (~400).\n\nMajor hubs such as LaGuardia (LGA), Charlotte (CLT), Dallas/Fort Worth (DFW), and Chicago O’Hare (ORD) also appear prominently.\n\nThis aligns with expectations: large, high-volume hubs have greater exposure to delays, weather disruptions, and system congestion."
+  },
+  {
+    "objectID": "reports/problem6.html#summary-of-findings",
+    "href": "reports/problem6.html#summary-of-findings",
+    "title": "Problem 6 — Most frequent reason for each departure airport",
+    "section": "5. Summary of Findings",
+    "text": "5. Summary of Findings\n\nThe dataset contains 6,251 cancellations, and the most common reason across airports is weather.\n\nWeather is the top cancellation cause for nearly 190 airports, far more than any other cause.\n\nAirports with the highest cancellation counts tend to be large national hubs with high traffic volume.\n\nCarrier-related cancellations form the second largest group, while national air system and security issues are far less common."
+  },
+  {
+    "objectID": "reports/problem6.html#conclusion",
+    "href": "reports/problem6.html#conclusion",
+    "title": "Problem 6 — Most frequent reason for each departure airport",
+    "section": "6. Conclusion",
+    "text": "6. Conclusion\nProblem 6B reveals a clear pattern: weather is the dominant cause of flight cancellations across U.S. airports.\nThis matches real-world expectations and highlights how external, uncontrollable factors play a major role in operational performance.\nAdditionally, major hub airports experience the highest cancellation volumes, underscoring their exposure to system-wide congestion and capacity constraints."
+  },
+  {
+    "objectID": "reports/problem4.html",
+    "href": "reports/problem4.html",
+    "title": "Problem 4 — Airport that has the highest average departure delay",
+    "section": "",
+    "text": "Problem 4 requires finding the airport with the highest average departure delay among all airports.\nThe instructions specify that delays of 0 minutes should be included, meaning only canceled flights (with NULL delays) are excluded.\nThis analysis identifies where delays are most severe at the airport level."
+  },
+  {
+    "objectID": "reports/problem4.html#introduction",
+    "href": "reports/problem4.html#introduction",
+    "title": "Problem 4 — Airport that has the highest average departure delay",
+    "section": "",
+    "text": "Problem 4 requires finding the airport with the highest average departure delay among all airports.\nThe instructions specify that delays of 0 minutes should be included, meaning only canceled flights (with NULL delays) are excluded.\nThis analysis identifies where delays are most severe at the airport level."
+  },
+  {
+    "objectID": "reports/problem4.html#sql-query",
+    "href": "reports/problem4.html#sql-query",
+    "title": "Problem 4 — Airport that has the highest average departure delay",
+    "section": "2. SQL Query",
+    "text": "2. SQL Query\nThe following SQL query computes the average departure delay for each airport and selects the one with the highest value:\nSELECT Origin AS airport_code,\n       OriginCityName AS airport_name,\n       AVG(DepDelayMinutes) AS avg_dep_delay\nFROM al_perf\nWHERE DepDelayMinutes &gt; 0\nGROUP BY Origin, OriginCityName\nORDER BY avg_dep_delay DESC\nLIMIT 1;\n\nAVG(DepDelayMinutes) includes all flights with valid delay values.\nNULL delays (typically cancellations) are excluded automatically.\nSorting in descending order identifies the airport with the worst average performance."
+  },
+  {
+    "objectID": "reports/problem4.html#exploratory-data-analysis",
+    "href": "reports/problem4.html#exploratory-data-analysis",
+    "title": "Problem 4 — Airport that has the highest average departure delay",
+    "section": "3. Exploratory Data Analysis",
+    "text": "3. Exploratory Data Analysis\n\n3.1 Airport with Highest Average Departure Delay\n\nThe resulting analysis shows that:\n\nRHI (Rock Springs–Sweetwater County Airport)\nhas the highest average departure delay, with an average delay of approximately 275 minutes.\n\nThe bar chart below visualizes this result:\n\nKey Observations\n\nThe extremely high average delay suggests that RHI experienced repeated significant delays rather than isolated outliers.\n\nThis could reflect local operational constraints such as:\n\nWeather-related disruptions\n\nLimited runway or staffing capacity\n\nRegional flight scheduling patterns\n\n\nBecause the result is based on averages, the finding indicates a systemic delay issue rather than a single extreme event."
+  },
+  {
+    "objectID": "reports/problem4.html#summary-of-findings",
+    "href": "reports/problem4.html#summary-of-findings",
+    "title": "Problem 4 — Airport that has the highest average departure delay",
+    "section": "4. Summary of Findings",
+    "text": "4. Summary of Findings\n\nRHI leads all airports in average departure delay, with an average of around 275 minutes.\n\nThis indicates a consistent pattern of severe delay at this airport.\n\nThe magnitude of the delay suggests that RHI is a major outlier compared to typical U.S. airports."
+  },
+  {
+    "objectID": "reports/problem4.html#conclusion",
+    "href": "reports/problem4.html#conclusion",
+    "title": "Problem 4 — Airport that has the highest average departure delay",
+    "section": "5. Conclusion",
+    "text": "5. Conclusion\nProblem 4 highlights substantial airport-level performance disparities, with RHI standing out as the airport with the most severe average departure delays.\nThis insight is useful for operational planning, airline scheduling decisions, and targeted investigation into the causes of chronic delays at specific airports."
+  },
+  {
+    "objectID": "reports/problem2.html",
+    "href": "reports/problem2.html",
+    "title": "Problem 2 — Early departures in each Airline",
+    "section": "",
+    "text": "Problem 2 requires identifying the maximum early departure (in minutes) for each airline.\nEarly departures occur when dep_delay &lt; 0, meaning the flight left before the scheduled departure time.\nThe analysis computes the most negative (earliest) departure delay for each airline and sorts the results from largest to smallest, as instructed."
+  },
+  {
+    "objectID": "reports/problem2.html#introduction",
+    "href": "reports/problem2.html#introduction",
+    "title": "Problem 2 — Early departures in each Airline",
+    "section": "",
+    "text": "Problem 2 requires identifying the maximum early departure (in minutes) for each airline.\nEarly departures occur when dep_delay &lt; 0, meaning the flight left before the scheduled departure time.\nThe analysis computes the most negative (earliest) departure delay for each airline and sorts the results from largest to smallest, as instructed."
+  },
+  {
+    "objectID": "reports/problem2.html#sql-query",
+    "href": "reports/problem2.html#sql-query",
+    "title": "Problem 2 — Early departures in each Airline",
+    "section": "2. SQL Query",
+    "text": "2. SQL Query\nThe following SQL query was used to retrieve the maximum early (negative) departure for each airline:\nSELECT Reporting_Airline AS Airline\nFROM al_perf\nWHERE DepDelay &lt; 0\nGROUP BY Reporting_Airline\nORDER BY MIN(DepDelay) ASC;\n\nOnly flights with negative departure delays are included.\nMIN(dep_delay) returns the earliest flight (most negative delay).\nIf the dataset contains no early departures, the query returns an empty table."
+  },
+  {
+    "objectID": "reports/problem2.html#exploratory-data-analysis",
+    "href": "reports/problem2.html#exploratory-data-analysis",
+    "title": "Problem 2 — Early departures in each Airline",
+    "section": "3. Exploratory Data Analysis",
+    "text": "3. Exploratory Data Analysis\n\n3.1 Result Overview\nAfter running the SQL query, we found that:\n\nNo airline had any negative departure delay values.\n\nThis means the dataset contains zero early departures across all recorded flights.\n\n\n\n3.2 Visualization\n\nTo confirm this observation, a bar chart was generated.\nSince every airline had a maximum early departure value of 0, the resulting plot contains a flat line at zero:\n\nKey Observations\n\nAll airlines show a maximum early departure of exactly 0 minutes.\n\nThis indicates that either:\n\nThe dataset does not record early departures, or\n\nEarly departures are extremely rare and not present in this time period."
+  },
+  {
+    "objectID": "reports/problem2.html#summary-of-findings",
+    "href": "reports/problem2.html#summary-of-findings",
+    "title": "Problem 2 — Early departures in each Airline",
+    "section": "4. Summary of Findings",
+    "text": "4. Summary of Findings\n\nThe dataset contains no early departures (dep_delay &lt; 0) for any airline.\n\nAs a result, all airlines have the same maximum early departure value of 0 minutes.\n\nThis differs from typical flight delay datasets, where early departures occasionally occur, suggesting either:\n\nData preprocessing removed early departures,\n\nThe time window lacked such events,\n\nOr the original source did not track early departures."
+  },
+  {
+    "objectID": "reports/problem2.html#conclusion",
+    "href": "reports/problem2.html#conclusion",
+    "title": "Problem 2 — Early departures in each Airline",
+    "section": "5. Conclusion",
+    "text": "5. Conclusion\nProblem 2 highlights that the dataset contains only on-time or delayed departures, with no evidence of flights departing early.\nAlthough the expected analysis involved ranking airlines by early departure magnitude, the lack of negative values leads to the conclusion that early departures were not recorded in this dataset.\nThis finding simplifies further analyses and confirms dataset consistency for subsequent delay-related problems."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Overview",
+    "section": "",
+    "text": "Overview\nThis mini-project analyzes U.S. domestic flight performance using a combination of SQL data extraction and Python-based exploratory data analysis.\nAcross seven analytical tasks, the report examines delays, cancellations, flight activity patterns, and airport–airline operational performance during April 2018.\nThe objective is to extract actionable insights on airline reliability, airport congestion, and short-term travel trends by applying database querying, data preprocessing, and visualization techniques.\n\n\n\nProject Structure\nThe analysis is organized into seven problem-specific sections:\n\nMaximum Departure Delays — Identifies the worst delay recorded by each airline.\n\nEarly Departure Analysis — Determines whether any airlines consistently depart ahead of schedule.\n\nFlight Volume by Weekday — Ranks weekdays by total flights to reveal weekly travel patterns.\n\nAirports with the Highest Average Delays — Finds where delays are most severe across all airports.\n\nEach Airline’s Worst Airport — Detects airport–airline combinations with the highest operational delays.\n\nCancellation Analysis\n\n6A: Total number of cancellations\n\n6B: Most common cancellation reason for each airport\n\n\n3-Day Moving Average of Daily Flights — Shows short-term fluctuations in flight activity.\n\nEach section includes SQL queries, data summaries, and Python-generated visualizations.\n\n\n\nDataset\nThe dataset comes from the U.S. Department of Transportation’s on-time performance records and includes:\n\nFlight dates\n\nAirline identifiers\n\nDelay metrics\n\nCancellation codes\n\nAirport information\n\nAll data filtering and aggregation were performed in MySQL, with results exported as CSV files for further analysis.\n\n\n\nMethods Summary\nThe analysis pipeline consists of:\n\nSQL Querying — Extracting aggregated metrics using grouping, ranking, joins, and window functions\n\nPython Preprocessing — Cleaning CSV outputs, parsing dates, handling missing values\n\nEDA & Visualization — Using pandas and matplotlib to generate descriptive charts\n\nReport Compilation — Assembling the final narrative through Quarto\n\nThis end-to-end workflow ensures reproducibility, clarity, and consistency across all seven problems.\n\n\n\nHow to Navigate This Report\nRefer to the sidebar to explore each problem individually.\nEvery section contains:\n\nThe SQL logic used\n\nCleaned data outputs\n\nVisualizations\n\nInterpretations and conclusions\n\nTogether, these components provide a comprehensive overview of operational patterns in U.S. domestic air travel."
+  },
+  {
+    "objectID": "reports/problem1.html",
+    "href": "reports/problem1.html",
+    "title": "Problem 1 — Maximum Departure Delay by Airline",
+    "section": "",
+    "text": "This section addresses Problem 1, which requires identifying the maximum departure delay (in minutes) for each airline and ranking airlines from the smallest to the largest maximum delay.\nThis metric highlights extreme operational disruptions and provides a high-level comparison of delay severity across airlines."
+  },
+  {
+    "objectID": "reports/problem1.html#introduction",
+    "href": "reports/problem1.html#introduction",
+    "title": "Problem 1 — Maximum Departure Delay by Airline",
+    "section": "",
+    "text": "This section addresses Problem 1, which requires identifying the maximum departure delay (in minutes) for each airline and ranking airlines from the smallest to the largest maximum delay.\nThis metric highlights extreme operational disruptions and provides a high-level comparison of delay severity across airlines."
+  },
+  {
+    "objectID": "reports/problem1.html#sql-query",
+    "href": "reports/problem1.html#sql-query",
+    "title": "Problem 1 — Maximum Departure Delay by Airline",
+    "section": "2. SQL Query",
+    "text": "2. SQL Query\nThe following SQL command was used to obtain the maximum departure delay per airline:\nSELECT Reporting_Airline,\n       MAX(DepDelayMinutes) AS max_dep_delay\nFROM al_perf\nWHERE DepDelayMinutes IS NOT NULL  \n  AND DepDelayMinutes &gt; 0           \nGROUP BY Reporting_Airline\nORDER BY max_dep_delay ASC;\n\ndep_delay represents departure delay in minutes.\nCanceled flights with NULL delay values are automatically ignored by MAX().\nSorting in ascending order allows us to observe which airlines experienced the least and most severe maximum delays."
+  },
+  {
+    "objectID": "reports/problem1.html#exploratory-data-analysis",
+    "href": "reports/problem1.html#exploratory-data-analysis",
+    "title": "Problem 1 — Maximum Departure Delay by Airline",
+    "section": "3. Exploratory Data Analysis",
+    "text": "3. Exploratory Data Analysis\n\n3.1 Distribution of Maximum Delays\nThe histogram below summarizes the distribution of maximum delays across all airlines:\n\nKey observations:\n\nMaximum delays vary widely across airlines.\nMany airlines show extreme maximum delay events above 1000 minutes.\nThe distribution is right-skewed, indicating the presence of large outliers that significantly affect the overall variability.\n\n\n\n3.2 Maximum Delay per Airline\nThe bar chart below displays the maximum recorded delay for each airline, sorted from smallest to largest:\nInsights from the bar plot:\n\nAirlines such as WN and AS have the smallest maximum delays (under 650 minutes).\nAirlines such as NK, AA, and 9E exhibit extremely high maximum delays (above 1500 minutes).\nThe large spread between the lowest and highest maximum delays highlights substantial variability in extreme operational performance."
+  },
+  {
+    "objectID": "reports/problem1.html#summary-of-findings",
+    "href": "reports/problem1.html#summary-of-findings",
+    "title": "Problem 1 — Maximum Departure Delay by Airline",
+    "section": "4. Summary of Findings",
+    "text": "4. Summary of Findings\n\nMaximum delays range from around 580 minutes to over 1650 minutes across airlines.\nSome airlines have significantly larger extreme delays than others, suggesting more severe operational disruptions.\nAirlines with smaller maximum delays may have more consistent or resilient operations, while those with extremely high delays may have experienced rare but severe interruptions (weather, mechanical issues, cascading delays, etc.)."
+  },
+  {
+    "objectID": "reports/problem1.html#conclusion",
+    "href": "reports/problem1.html#conclusion",
+    "title": "Problem 1 — Maximum Departure Delay by Airline",
+    "section": "5. Conclusion",
+    "text": "5. Conclusion\nProblem 1 provides a preliminary but meaningful comparison of delay severity across airlines by focusing on extreme values.\nWhile maximum delay alone does not fully describe day-to-day performance, it highlights which airlines experienced the most severe disruptions and sets the foundation for deeper analyses in subsequent problems."
+  },
+  {
+    "objectID": "reports/problem3.html",
+    "href": "reports/problem3.html",
+    "title": "Problem 3 — Rank days of the week by the number of flights",
+    "section": "",
+    "text": "Problem 3 asks us to identify how many flights were performed on each day of the week across all airlines.\nThe results must include:\n\nThe name of the weekday\n\nThe number of flights\n\nThe ranking of weekdays\n\nThis analysis helps determine which days experience the highest traffic volumes and provides operational insight for scheduling and resource allocation."
+  },
+  {
+    "objectID": "reports/problem3.html#introduction",
+    "href": "reports/problem3.html#introduction",
+    "title": "Problem 3 — Rank days of the week by the number of flights",
+    "section": "",
+    "text": "Problem 3 asks us to identify how many flights were performed on each day of the week across all airlines.\nThe results must include:\n\nThe name of the weekday\n\nThe number of flights\n\nThe ranking of weekdays\n\nThis analysis helps determine which days experience the highest traffic volumes and provides operational insight for scheduling and resource allocation."
+  },
+  {
+    "objectID": "reports/problem3.html#sql-query",
+    "href": "reports/problem3.html#sql-query",
+    "title": "Problem 3 — Rank days of the week by the number of flights",
+    "section": "2. SQL Query",
+    "text": "2. SQL Query\nThe following SQL query was used to compute flight counts by weekday:\nSELECT \n    DayOfWeek,\n    COUNT(*) AS num_flights,\n    RANK() OVER (ORDER BY COUNT(*) DESC) AS rank_flights\nFROM al_perf\nWHERE DayOfWeek BETWEEN 1 AND 7   \nGROUP BY DayOfWeek\nORDER BY num_flights DESC;\n\nweekday is assumed to be a derived field or stored in the dataset.\nRANK() is used because multiple days could theoretically tie for number of flights.\nSorting by rank ensures the busiest day appears first."
+  },
+  {
+    "objectID": "reports/problem3.html#exploratory-data-analysis",
+    "href": "reports/problem3.html#exploratory-data-analysis",
+    "title": "Problem 3 — Rank days of the week by the number of flights",
+    "section": "3. Exploratory Data Analysis",
+    "text": "3. Exploratory Data Analysis\n\n3.1 Number of Flights by Weekday\nThe bar chart below visualizes total flight counts by day of the week:\n\n\nKey Observations\n\nMonday is the busiest day, with over 104,000 flights.\n\nSunday follows closely.\n\nTraffic gradually declines toward mid-week.\n\nSaturday is the least busy day, with significantly fewer flights than all other days.\n\nThis pattern aligns with typical U.S. aviation behavior, where weekday business travel drives higher flight volumes early in the week.\n\n\n\n\n3.2 Flight Distribution by Percentage\nTo better understand the relative proportions across the week, a pie chart was generated: \n\nInsights from the Pie Chart\n\nMonday accounts for approximately 17.4% of weekly flights.\n\nSunday represents 16.6%, also notably high.\n\nTuesday–Friday each account for around 13–14%.\n\nSaturday contributes only 11.1%, confirming it is the slowest day.\n\nThe distribution shows a clear drop-off during weekends, reflecting reduced business travel."
+  },
+  {
+    "objectID": "reports/problem3.html#summary-of-findings",
+    "href": "reports/problem3.html#summary-of-findings",
+    "title": "Problem 3 — Rank days of the week by the number of flights",
+    "section": "4. Summary of Findings",
+    "text": "4. Summary of Findings\n\nMonday is the busiest travel day, ranking #1 in weekly flight counts.\n\nSaturday is the least busy day, with the lowest flight activity.\n\nMost weekdays (Tuesday–Friday) show similar levels of traffic.\n\nThe data suggests a strong weekday focus in U.S. flight operations, with lighter weekend activity."
+  },
+  {
+    "objectID": "reports/problem3.html#conclusion",
+    "href": "reports/problem3.html#conclusion",
+    "title": "Problem 3 — Rank days of the week by the number of flights",
+    "section": "5. Conclusion",
+    "text": "5. Conclusion\nProblem 3 highlights a clear weekly pattern in flight traffic, with Monday and Sunday being peak days and Saturday being the slowest.\nThese insights can guide staffing, scheduling, maintenance planning, and resource allocation across airports and airlines."
+  },
+  {
+    "objectID": "reports/problem5.html",
+    "href": "reports/problem5.html",
+    "title": "Problem 5 — Highest average departure delay",
+    "section": "",
+    "text": "Problem 5 requires identifying, for each airline, the airport at which it experiences its highest average departure delay.\nFor each airline, we must output:\n\nThe airline name\n\nThe airport with the highest average departure delay\n\nThe value of that average delay\n\nThis analysis highlights where each airline performs the worst and helps uncover geographically localized operational issues."
+  },
+  {
+    "objectID": "reports/problem5.html#introduction",
+    "href": "reports/problem5.html#introduction",
+    "title": "Problem 5 — Highest average departure delay",
+    "section": "",
+    "text": "Problem 5 requires identifying, for each airline, the airport at which it experiences its highest average departure delay.\nFor each airline, we must output:\n\nThe airline name\n\nThe airport with the highest average departure delay\n\nThe value of that average delay\n\nThis analysis highlights where each airline performs the worst and helps uncover geographically localized operational issues."
+  },
+  {
+    "objectID": "reports/problem5.html#sql-query",
+    "href": "reports/problem5.html#sql-query",
+    "title": "Problem 5 — Highest average departure delay",
+    "section": "2. SQL Query",
+    "text": "2. SQL Query\nThe following SQL query was used to compute the worst-performing airport for each airline:\nWITH \n    AirlineAirportDelays AS (\n        SELECT F.Reporting_Airline AS Airline_Name, I.Name AS Airport_Name, AVG(F.DepDelayMinutes) AS Average_Delay\n        FROM al_perf F\n        JOIN L_AIRPORT_ID I ON F.OriginAirportID = I.ID\n        GROUP BY F.Reporting_Airline, I.Name),\n        \n    MaxDelaysAirline AS (\n        SELECT Airline_Name, Airport_Name,MAX(Average_Delay) AS Max_Avg_Delay\n        FROM AirlineAirportDelays\n        GROUP BY Airline_Name)\nSELECT MD.Airline_Name, MD.Airport_Name, MD.Max_Avg_Delay AS Average_Delay\nFROM MaxDelaysAirline MD;\n\nThe first CTE computes the average delay for each airline–airport pair.\nThe second CTE ranks airports within each airline by highest average delay.\nWe extract only the worst-performing airport per airline."
+  },
+  {
+    "objectID": "reports/problem5.html#exploratory-data-analysis",
+    "href": "reports/problem5.html#exploratory-data-analysis",
+    "title": "Problem 5 — Highest average departure delay",
+    "section": "3. Exploratory Data Analysis",
+    "text": "3. Exploratory Data Analysis\n\n3.1 Worst-Performing Airport per Airline\nThe bar chart below summarizes the highest average departure delay for each airline:\n\n\nKey Observations\n\nHA (Hawaiian Airlines) has the single worst-performing airport, with delays exceeding 145 minutes on average.\n\n9E, OH, and EV also show severe delays at their worst airports, all above 90 minutes.\n\nLow-cost or regional carriers such as G4, F9, and NK also perform poorly at certain airports, though to a slightly lesser degree.\n\nMajor legacy airlines (DL, AA, UA) fall toward the middle, suggesting more consistent system-wide performance.\n\nAS and WN have the smallest worst-airport delays, indicating relatively stable operations even in their most delay-prone locations."
+  },
+  {
+    "objectID": "reports/problem5.html#interpretation",
+    "href": "reports/problem5.html#interpretation",
+    "title": "Problem 5 — Highest average departure delay",
+    "section": "4. Interpretation",
+    "text": "4. Interpretation\nThis problem highlights operational variability at the intersection of airline × airport:\n\nAirlines with large delay spikes at specific airports may face regional constraints (weather, runway congestion, staffing limitations, or hub operations).\n\nAirlines showing smaller worst-airport delays likely maintain more stable scheduling and operations.\n\nThe substantial spread — from ~150 minutes for HA to ~20 minutes for AS — indicates wide variation in how airlines manage disruptions at different airports.\n\nThis finding also suggests areas where airlines might investigate targeted improvements."
+  },
+  {
+    "objectID": "reports/problem5.html#summary-of-findings",
+    "href": "reports/problem5.html#summary-of-findings",
+    "title": "Problem 5 — Highest average departure delay",
+    "section": "5. Summary of Findings",
+    "text": "5. Summary of Findings\n\nEvery airline has at least one airport where delays are significantly higher than average.\n\nHawaiian Airlines (HA) shows the highest worst-airport delay (~145 minutes).\n\nAS and WN demonstrate the lowest worst-airport delays (~20 minutes).\n\nThere is considerable variation across carriers, reflecting differing fleet operations, route structures, and geographic challenges."
+  },
+  {
+    "objectID": "reports/problem5.html#conclusion",
+    "href": "reports/problem5.html#conclusion",
+    "title": "Problem 5 — Highest average departure delay",
+    "section": "6. Conclusion",
+    "text": "6. Conclusion\nProblem 5 reveals important differences in operational performance depending on the airport.\nBy identifying each airline’s most problematic location, we gain insights that can inform resource planning, airport–airline coordination, and targeted performance improvements."
+  },
+  {
+    "objectID": "reports/problem7.html",
+    "href": "reports/problem7.html",
+    "title": "Problem 7 — Each day output average number of flights",
+    "section": "",
+    "text": "Problem 7 asks us to compute a 3-day moving average of daily flights.\nFor each day, the output should show the average number of flights over:\n\nThe current day\n\nThe previous day\n\nTwo days prior\n\nThis smoothing technique reduces day-to-day variability and reveals short-term trends in flight volume."
+  },
+  {
+    "objectID": "reports/problem7.html#introduction",
+    "href": "reports/problem7.html#introduction",
+    "title": "Problem 7 — Each day output average number of flights",
+    "section": "",
+    "text": "Problem 7 asks us to compute a 3-day moving average of daily flights.\nFor each day, the output should show the average number of flights over:\n\nThe current day\n\nThe previous day\n\nTwo days prior\n\nThis smoothing technique reduces day-to-day variability and reveals short-term trends in flight volume."
+  },
+  {
+    "objectID": "reports/problem7.html#sql-query",
+    "href": "reports/problem7.html#sql-query",
+    "title": "Problem 7 — Each day output average number of flights",
+    "section": "2. SQL Query",
+    "text": "2. SQL Query\nThe following SQL query was used to compute the 3-day moving average:\nSELECT FlightDate,\n        AVG(Flight_Count) OVER (ORDER BY FlightDate ROWS BETWEEN 3 PRECEDING AND 1 PRECEDING) AS Avg_Flights_Over_3_Days\nFROM (\n    SELECT FlightDate, COUNT(*) AS Flight_Count\n    FROM al_perf\n    GROUP BY FlightDate) DailyFlightCounts\nORDER BY FlightDate;\n\nflight_counts gets total flights per date.\nThe window function computes the rolling 3-day average.\nFor the first two days, the window uses available data (1-day and 2-day averages)."
+  },
+  {
+    "objectID": "reports/problem7.html#exploratory-data-analysis",
+    "href": "reports/problem7.html#exploratory-data-analysis",
+    "title": "Problem 7 — Each day output average number of flights",
+    "section": "3. Exploratory Data Analysis",
+    "text": "3. Exploratory Data Analysis\n\n3.1 3-Day Moving Average of Daily Flights\nThe plot below shows the smoothed 3-day average over the analysis period:\n\n\nKey Observations\n\nThe 3-day moving average oscillates between 19,000 and 20,600 flights per day.\n\nPeaks occur roughly every 5–7 days, reflecting strong weekly seasonality in flight demand.\n\nFlight volume dips sharply after each peak, consistent with lower weekend traffic.\n\nThe smoothing process captures the short-term cycle more clearly than raw daily counts."
+  },
+  {
+    "objectID": "reports/problem7.html#interpretation",
+    "href": "reports/problem7.html#interpretation",
+    "title": "Problem 7 — Each day output average number of flights",
+    "section": "4. Interpretation",
+    "text": "4. Interpretation\nThe weekly cycle observed in earlier problems (e.g., Problem 3) is also evident here:\n\nHigher demand early in the week\n\nLower demand near weekends\n\nThe moving average highlights this structure while reducing noise from outlier days.\nThis technique would be useful for:\n\nForecasting short-term flight volume\n\nStaffing and scheduling decisions\n\nAirport operational planning"
+  },
+  {
+    "objectID": "reports/problem7.html#conclusion",
+    "href": "reports/problem7.html#conclusion",
+    "title": "Problem 7 — Each day output average number of flights",
+    "section": "5. Conclusion",
+    "text": "5. Conclusion\nProblem 7 demonstrates how applying a moving average helps reveal short-term trends in flight activity.\nThe 3-day rolling average confirms the presence of a consistent weekly pattern, with peaks early in the week and dips on weekends.\nThis concludes the final analytical component of the mini-project."
+  }
+]

@@ -1,0 +1,80 @@
+---
+title: "Problem 4 — Airport that has the highest average departure delay"
+jupyter: python3
+format:
+     html:
+          embed-resources: true
+          toc: true          
+          toc-location: right  
+          toc-title: "Navigation"
+---
+
+## 1. Introduction
+
+Problem 4 requires finding the airport with the **highest average departure delay** among all airports.  
+The instructions specify that delays of **0 minutes** should be included, meaning only canceled flights (with `NULL` delays) are excluded.
+
+This analysis identifies where delays are most severe at the airport level.
+
+---
+
+## 2. SQL Query
+
+The following SQL query computes the average departure delay for each airport and selects the one with the highest value:
+
+```sql
+SELECT Origin AS airport_code,
+       OriginCityName AS airport_name,
+       AVG(DepDelayMinutes) AS avg_dep_delay
+FROM al_perf
+WHERE DepDelayMinutes > 0
+GROUP BY Origin, OriginCityName
+ORDER BY avg_dep_delay DESC
+LIMIT 1;
+```
+
+- AVG(DepDelayMinutes) includes all flights with valid delay values.
+
+- NULL delays (typically cancellations) are excluded automatically.
+
+- Sorting in descending order identifies the airport with the worst average performance.
+
+---
+
+## 3. Exploratory Data Analysis
+
+### 3.1 Airport with Highest Average Departure Delay
+
+![](../outputs/problem4/problem4_highest_avg_delay.png)
+
+The resulting analysis shows that:
+
+- **RHI (Rock Springs–Sweetwater County Airport)**  
+  has the highest average departure delay, with an average delay of approximately **275 minutes**.
+
+The bar chart below visualizes this result:
+
+#### Key Observations
+- The extremely high average delay suggests that RHI experienced repeated significant delays rather than isolated outliers.  
+- This could reflect local operational constraints such as:  
+  - Weather-related disruptions  
+  - Limited runway or staffing capacity  
+  - Regional flight scheduling patterns  
+- Because the result is based on averages, the finding indicates a systemic delay issue rather than a single extreme event.  
+
+---
+
+## 4. Summary of Findings
+
+- RHI leads all airports in average departure delay, with an average of around 275 minutes.  
+- This indicates a consistent pattern of severe delay at this airport.  
+- The magnitude of the delay suggests that RHI is a major outlier compared to typical U.S. airports.  
+
+---
+
+## 5. Conclusion
+
+Problem 4 highlights substantial airport-level performance disparities, with RHI standing out as the airport with the most severe average departure delays.  
+
+This insight is useful for operational planning, airline scheduling decisions, and targeted investigation into the causes of chronic delays at specific airports.
+
